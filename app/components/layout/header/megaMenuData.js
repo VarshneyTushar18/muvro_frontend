@@ -70,6 +70,12 @@ const megaMenuData = {
               image: "/images/Tilt_Tray_Sorter_Assy_07_1_e1741257962489_removebg_preview_925cd8dee5.png",
               url: "/tilt-tray-sorter-system"
             },
+            {
+              name: "Narrow Belt sorter",
+              subtitle: "Interalogitics",
+              image: "/images/Narrow_Section_1_Feature.webp",
+              url: "/narrow-cross-belt-sorter"
+            },
             // {
             //   name: "Fast Sorter (Micro Sorter)",
             //   subtitle: "Sorting Solutions",
