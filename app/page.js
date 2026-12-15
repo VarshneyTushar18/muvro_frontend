@@ -43,8 +43,56 @@ async function getSolutions() {
   }
 }
 
+async function getTeamMembers() {
+  try {
+    if (!process.env.STRAPI_BACKEND_BASE_URL) {
+      return [];
+    }
+
+    const assetsBase = (process.env.STRAPI_ASSETS_BASE_URL || "").replace(/\/$/, "");
+    const res = await fetch(
+      `${process.env.STRAPI_BACKEND_BASE_URL}/team-members?populate=*&sort[0]=id:asc&pagination[pageSize]=100`,
+      { next: { revalidate: 60 } }
+    );
+
+    if (!res.ok) {
+      console.error("Home team members fetch failed:", res.status);
+      return [];
+    }
+
+    const data = await res.json();
+    const rows = data?.data || [];
+
+    return rows
+      .map((member) => {
+        const name = member.name || "";
+        const mediaUrl = member.image?.url
+          ? member.image.url.startsWith("http")
+            ? member.image.url
+            : `${assetsBase}${member.image.url}`
+          : "";
+
+        if (!name) return null;
+
+        return {
+          id: member.documentId || member.id,
+          name,
+          role: member.designation || "",
+          image: mediaUrl || "/images/not_found.png",
+        };
+      })
+      .filter(Boolean);
+  } catch (error) {
+    console.error("Home team members fetch error:", error);
+    return [];
+  }
+}
+
 export default async function Home() {
-  const solutions = await getSolutions();
+  const [solutions, teamMembers] = await Promise.all([
+    getSolutions(),
+    getTeamMembers(),
+  ]);
 
   return (
     <>
@@ -60,7 +108,7 @@ export default async function Home() {
       {/* <BlogsSection /> */}
       <EventsSection />
       <Certifications />
-      <OurTeamSection />
+      <OurTeamSection members={teamMembers} />
       <Newsletter heading="Stay updated with the latest insights and announcements from Muvro" />
     </>
   );

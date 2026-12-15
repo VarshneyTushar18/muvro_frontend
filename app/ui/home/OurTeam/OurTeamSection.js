@@ -8,93 +8,17 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import styles from "./OurTeamSection.module.css";
 
-export default function OurTeamSection() {
+export default function OurTeamSection({ members = [] }) {
   const swiperRef = useRef(null);
   const [isBeginning, setIsBeginning] = useState(true);
   const [isEnd, setIsEnd] = useState(false);
-
-  const members = [
-    {
-      name: "Mr. Ajay Yadav",
-      role: "CEO",
-      image: "/images/ajay-yadav.png",
-    },
-    {
-      name: "Mr. Ashish Kumar",
-      role: "VP Business Development",
-      image: "/images/ashish-kumar.png",
-    },
-    {
-      name: "Mr. Saurabh Kr",
-      role: "Sr. Manager (BDM)",
-      image: "/images/saurabh-kr.png",
-    },
-    {
-      name: "Ms. Hemy Sharma",
-      role: "CRM Manager",
-      image: "/images/hemy-sharma.png",
-    },
-    {
-      name: "Mr. A. Jetinder",
-      role: "Plant Head",
-      image: "/images/r.-A.-Jetinder.jpg",
-    },
-    {
-      name: "Mr. Vikram Sharma",
-      role: "Design Head",
-      image: "/images/vikram-sharma.png",
-    },
-    {
-      name: "Mr. Rajkumar",
-      role: "R&D Head",
-      image: "/images/Mr.-Rajkumar.jpg",
-    },
-    {
-      name: "Mr. Saurabh Dixit",
-      role: "Design Manager",
-      image: "/images/Mr.-Saurabh-Dixit.jpg",
-    },
-    {
-      name: "Mr. Kali Kumar",
-      role: "Quality Manager ",
-      image: "/images/Mr.KaliKumar.jpg",
-    },
-    {
-      name: "Mr. Govind",
-      role: "SC Head",
-      image: "/images/Mr.Govind.jpg",
-    },
-    {
-      name: "Mr. Abhilash T.",
-      role: "Project Manager",
-      image: "/images/xmeet-the-team-6.jpg",
-    },
-    {
-      name: "Mr. Hemant",
-      role: "Project Manager",
-      image: "/images/Mr.Hemant.jpg",
-    },
-    {
-      name: "Mr. Ravi Kumar",
-      role: "Production In charge",
-      image: "/images/Mr.-Ravi-Kumar.jpg",
-    },
-    {
-      name: "Mr. Rohit Kumar",
-      role: "Assembly In charge",
-      image: "/images/Mr.-Rohit-Kumar.jpg",
-    },
-    {
-      name: "Mr. Avanesh Kumar",
-      role: "Finance Head",
-      image: "/images/meet-the-team-9-removebg-preview.jpg",
-    },
-  ];
 
   const updateNavState = (swiper) => {
     setIsBeginning(swiper.isBeginning);
     setIsEnd(swiper.isEnd);
   };
+
+  if (!members.length) return null;
 
   return (
     <section className="py-5" data-aos="fade-up" data-aos-duration="1000">
@@ -134,7 +58,7 @@ export default function OurTeamSection() {
             data-aos-delay="200"
           >
             {members.map((member, index) => (
-              <SwiperSlide key={index}>
+              <SwiperSlide key={member.id ?? index}>
                 <figure
                   className={styles.card}
                   data-aos="zoom-in"
@@ -158,7 +82,6 @@ export default function OurTeamSection() {
             ))}
           </Swiper>
 
-          {/* Mobile-only custom arrows */}
           <div className={styles.navButtons}>
             <button
               type="button"
