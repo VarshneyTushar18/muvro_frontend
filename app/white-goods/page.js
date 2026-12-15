@@ -77,7 +77,7 @@ const solutionCards = [
   {
     title: "Robotics Palletizer",
     icon: RiRobot2Line,
-    image: "/images/mob-rob.webp",
+    image: "/images/solutions/Robotics_Palletizer_134bd8ff0e_0c1a8beb47.webp",
     description:
       "Automated robotic palletizing systems that provide predictable, high-speed end-of-line packaging and secure material handling.",
     points: [],
